@@ -602,10 +602,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     $output = fopen( 'php://output', 'w' );
 
-    fputcsv( $output, $results['columns'] );
+    fputcsv( $output, $results['columns'], ',', '"', '\\' );
 
     foreach ( $results['rows'] as $row ) {
-        fputcsv( $output, dt_metrics_export_csv_safe_row( $row ) );
+        fputcsv( $output, dt_metrics_export_csv_safe_row( $row ), ',', '"', '\\' );
     }
 
     fpassthru( $output );

@@ -272,10 +272,10 @@ if ( !defined( 'ABSPATH' ) ) {
 
         $output = fopen( 'php://output', 'w' );
 
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
 
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, $row );
+            fputcsv( $output, $row, ',', '"', '\\' );
         }
 
         fpassthru( $output );
@@ -301,10 +301,10 @@ if ( !defined( 'ABSPATH' ) ) {
 
         $output = fopen( 'php://output', 'w' );
 
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
 
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, $row );
+            fputcsv( $output, $row, ',', '"', '\\' );
         }
 
         fpassthru( $output );
@@ -342,9 +342,9 @@ if ( !defined( 'ABSPATH' ) ) {
 
         // build csv
         $output = fopen( 'php://output', 'w' );
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, $row );
+            fputcsv( $output, $row, ',', '"', '\\' );
         }
         fpassthru( $output );
     } else {

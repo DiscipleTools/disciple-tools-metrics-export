@@ -158,11 +158,11 @@ if ( defined( 'ABSPATH' ) ) {
              */
             if ( 'active' === $args['export']['type']['groups'] ) {
                 $args['rows'] = $this->query_active();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
             else if ( 'basic' === $args['export']['type']['groups'] ) {
                 $args['rows'] = $this->query_basic();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
 
             // update destination
@@ -315,6 +315,7 @@ if ( !defined( 'ABSPATH' ) ) {
         echo 'No link found';
         return;
     }
+    require_once( dirname( __DIR__ ) . '/includes/format-utilities.php' );
 
     if ( isset( $_GET['expiring48'] ) || isset( $_GET['expiring360'] ) ) {
 

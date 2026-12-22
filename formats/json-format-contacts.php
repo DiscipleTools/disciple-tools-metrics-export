@@ -163,15 +163,15 @@ if ( defined( 'ABSPATH' ) ) {
              */
             if ( 'basic' === $args['export']['type']['contacts'] ) {
                 $args['rows'] = $this->query_basic();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
             else if ( 'lnglat' === $args['export']['type']['contacts'] ) {
                 $args['rows'] = $this->query_lnglat();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
             else if ( 'active' === $args['export']['type']['contacts'] ) {
                 $args['rows'] = $this->query_active();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
 
             // update destination

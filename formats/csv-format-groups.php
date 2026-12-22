@@ -179,15 +179,15 @@ if ( defined( 'ABSPATH' ) ) {
              */
             if ( 'basic' === $args['export']['type']['groups'] ) {
                 $args['rows'] = $this->query_basic();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
             else if ( 'active' === $args['export']['type']['groups'] ) {
                 $args['rows'] = $this->query_active();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
             else if ( 'lnglat' === $args['export']['type']['groups'] ) {
                 $args['rows'] = $this->query_lnglat();
-                $args['columns'] = array_keys( $args['rows'][0] );
+                $args['columns'] = array_keys( $args['rows'][0] ?? [] );
             }
 
             // update destination
@@ -358,10 +358,10 @@ if ( !defined( 'ABSPATH' ) ) {
 
         $output = fopen( 'php://output', 'w' );
 
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
 
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ) );
+            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ), ',', '"', '\\' );
         }
 
         fpassthru( $output );
@@ -395,10 +395,10 @@ if ( !defined( 'ABSPATH' ) ) {
 
         $output = fopen( 'php://output', 'w' );
 
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
 
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ) );
+            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ), ',', '"', '\\' );
         }
 
         fpassthru( $output );
@@ -436,9 +436,9 @@ if ( !defined( 'ABSPATH' ) ) {
 
         // build csv
         $output = fopen( 'php://output', 'w' );
-        fputcsv( $output, $results['columns'] );
+        fputcsv( $output, $results['columns'], ',', '"', '\\' );
         foreach ( $results['rows'] as $row ) {
-            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ) );
+            fputcsv( $output, dt_metrics_export_csv_safe_row( $row ), ',', '"', '\\' );
         }
         fpassthru( $output );
     }
